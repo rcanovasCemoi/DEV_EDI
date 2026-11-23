@@ -41,6 +41,8 @@ cd ~/DEV_EDI && bash SRV_EDI_TRANSFERT_SFTP/deploy.sh
 
 ## Architecture
 
+Schéma éditable : ouvrir [`docs/architecture.excalidraw`](docs/architecture.excalidraw) dans [Excalidraw](https://excalidraw.com).
+
 ```
 ┌─────────────────────────────────────┐                             ┌─────────────────────────────────────┐
 │            sftp_babelway            │    flow_babelway_to_keane   │              sftp_keane             │
