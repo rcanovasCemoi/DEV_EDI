@@ -43,15 +43,7 @@ cd ~/DEV_EDI && bash SRV_EDI_TRANSFERT_SFTP/deploy.sh
 
 Schéma éditable : ouvrir [`docs/architecture.excalidraw`](docs/architecture.excalidraw) dans [Excalidraw](https://excalidraw.com).
 
-```
-┌─────────────────────────────────────┐                             ┌─────────────────────────────────────┐
-│            sftp_babelway            │    flow_babelway_to_keane   │              sftp_keane             │
-│           eu1.babelway.net          │  ────────────────────────►  │            keane.cemoi.fr           │
-│          OUT: /TEST/EDI/OUT         │                             │              ENTREE/BW              │
-│                                     │     flow_keane_to_babelway  │              SORTIE/BW              │
-│          IN : /TEST/EDI/IN          │  ◄────────────────────────  │  (sous /opt/ASPEDI_FR/PRODUCTION/)  │
-└─────────────────────────────────────┘                             └─────────────────────────────────────┘
-```
+![Architecture EDI sync — babelway ↔ keane](docs/architecture.svg)
 
 Le daemon tourne sur un serveur Linux intermédiaire et gère **un thread par flux** (connexions SFTP dédiées par flux) :
 

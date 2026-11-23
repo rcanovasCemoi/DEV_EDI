@@ -4,15 +4,7 @@
 
 Daemon Python unique (`src/edi_sync.py`), déployé comme service systemd `edi-sync`, qui fait la navette **bidirectionnelle** de fichiers EDI entre deux serveurs SFTP :
 
-```
-┌─────────────────────────────────────┐                             ┌─────────────────────────────────────┐
-│            sftp_babelway            │    flow_babelway_to_keane   │              sftp_keane             │
-│           eu1.babelway.net          │  ────────────────────────►  │            keane.cemoi.fr           │
-│          OUT: /TEST/EDI/OUT         │                             │              ENTREE/BW              │
-│                                     │     flow_keane_to_babelway  │              SORTIE/BW              │
-│          IN : /TEST/EDI/IN          │  ◄────────────────────────  │  (sous /opt/ASPEDI_FR/PRODUCTION/)  │
-└─────────────────────────────────────┘                             └─────────────────────────────────────┘
-```
+![Architecture EDI sync — babelway ↔ keane](docs/architecture.svg)
 
 ## Threads du process
 
